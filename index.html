@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Tanpa Antre — Mobile JKN | RSU Allam Medica</title>
+<meta name="description" content="Panduan daftar berobat rawat jalan RSU Allam Medica lewat aplikasi Mobile JKN, tanpa antre di loket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #F7FAF8;
+    --ink: #142520;
+    --ink-soft: #4A5C55;
+    --teal: #0E6E5D;
+    --teal-deep: #0A5347;
+    --line: #DCE6E1;
+    --card: #FFFFFF;
+    --amber: #C08A2E;
+    --amber-bg: #FBF3E3;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width:640px; margin:0 auto; padding:0 24px;}
+
+  /* Header */
+  header.top{
+    padding:20px 24px;
+    border-bottom:1px solid var(--line);
+    background:var(--card);
+  }
+  .top-inner{
+    max-width:640px; margin:0 auto;
+    display:flex; align-items:center; gap:10px;
+  }
+  .mark{
+    width:34px; height:34px; border-radius:8px;
+    background:var(--teal);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .mark svg{width:18px; height:18px;}
+  .brand{font-weight:600; font-size:15px; letter-spacing:0.01em;}
+  .brand small{display:block; font-weight:400; font-size:12px; color:var(--ink-soft);}
+
+  /* Hero */
+  .hero{padding:52px 0 40px;}
+  .hero h1{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:clamp(30px, 7vw, 40px);
+    line-height:1.18;
+    letter-spacing:-0.01em;
+    margin:0 0 18px;
+    max-width:15ch;
+  }
+  .hero p.lead{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:42ch;
+    margin:0 0 28px;
+  }
+  .cta-row{display:flex; flex-wrap:wrap; gap:12px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 22px;
+    border-radius:9px;
+    font-size:15px;
+    font-weight:600;
+    text-decoration:none;
+    border:1px solid transparent;
+  }
+  .btn-primary{background:var(--teal); color:#fff;}
+  .btn-primary:hover{background:var(--teal-deep);}
+  .btn-ghost{background:transparent; color:var(--teal-deep); border-color:var(--teal);}
+  .btn-ghost:hover{background:#EAF3F0;}
+
+  /* Section divider */
+  .section{padding:44px 0;}
+  .section + .section{border-top:1px solid var(--line);}
+  .section h2{
+    font-family:'Newsreader', serif;
+    font-weight:500;
+    font-size:24px;
+    margin:0 0 6px;
+  }
+  .section .sub{color:var(--ink-soft); font-size:15px; margin:0 0 30px; max-width:44ch;}
+
+  /* Steps — connected list, not badge cards */
+  .steps{position:relative; padding-left:26px;}
+  .steps::before{
+    content:"";
+    position:absolute; left:5px; top:6px; bottom:6px;
+    width:1.5px; background:var(--line);
+  }
+  .step{position:relative; padding-bottom:30px;}
+  .step:last-child{padding-bottom:0;}
+  .step::before{
+    content:"";
+    position:absolute; left:-26px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--card);
+    border:2px solid var(--teal);
+  }
+  .step h3{
+    margin:0 0 5px; font-size:16.5px; font-weight:600;
+  }
+  .step h3 .tag{
+    color:var(--teal-deep); font-weight:600;
+  }
+  .step p{margin:0; color:var(--ink-soft); font-size:15px;}
+
+  /* Note box */
+  .note{
+    background:var(--amber-bg);
+    border:1px solid #EFDDB3;
+    border-radius:10px;
+    padding:16px 18px;
+    font-size:14.5px;
+    color:#5C4A1E;
+    margin-top:28px;
+  }
+  .note strong{color:#4A3B18;}
+
+  /* Download block */
+  .dl-grid{display:flex; flex-direction:column; gap:12px; margin-top:6px;}
+  .dl-card{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:14px;
+    padding:16px 18px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:10px;
+    text-decoration:none;
+  }
+  .dl-card:hover{border-color:var(--teal);}
+  .dl-left{display:flex; align-items:center; gap:12px;}
+  .dl-icon{width:36px; height:36px; flex-shrink:0;}
+  .dl-name{font-weight:600; font-size:15px; color:var(--ink);}
+  .dl-sub{font-size:13px; color:var(--ink-soft);}
+  .dl-arrow{color:var(--teal-deep); font-weight:600; font-size:14px;}
+
+  /* Help / contact */
+  .help-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:24px;
+  }
+  .help-card p{margin:0 0 16px; color:var(--ink-soft); font-size:15px;}
+  .help-card .btn{width:100%; justify-content:center;}
+
+  footer{
+    padding:30px 24px 40px;
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:13px;
+    border-top:1px solid var(--line);
+  }
+  footer .hosp{color:var(--ink); font-weight:600; margin-bottom:2px;}
+
+  :focus-visible{outline:2px solid var(--teal); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 3L4 6.5V11C4 15.5 7.2 19.7 12 21C16.8 19.7 20 15.5 20 11V6.5L12 3Z" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M9.2 11.6L11 13.4L14.8 9.6" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <div class="brand">RSU Allam Medica
+      <small>Pendaftaran Rawat Jalan</small>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <h1>Daftar berobat dari rumah, tanpa antre di loket</h1>
+      <p class="lead">Gunakan aplikasi Mobile JKN untuk memilih jadwal dokter dan mengambil nomor antrean sebelum berangkat ke rumah sakit.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#unduh">Unduh Mobile JKN</a>
+        <a class="btn btn-ghost" href="#cara">Lihat caranya</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cara">
+    <div class="wrap">
+      <h2>Cara mendaftar</h2>
+      <p class="sub">Empat langkah, selesai dalam waktu kurang dari 5 menit.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3><span class="tag">1.</span> Buka aplikasi Mobile JKN</h3>
+          <p>Masuk dengan NIK dan nomor Kartu JKN-KIS Anda. Jika belum punya akun, buat akun terlebih dahulu di menu Pendaftaran Peserta Baru.</p>
+        </div>
+        <div class="step">
+          <h3><span class="tag">2.</span> Pilih menu Pendaftaran Pelayanan</h3>
+          <p>Ketuk menu <em>Pendaftaran Pelayanan Online</em>, lalu pilih Faskes Tingkat Lanjutan.</p>
+        </div>
+        <div class="step">
+          <h3><span class="tag">3.</span> Pilih RSU Allam Medica</h3>
+          <p>Cari nama rumah sakit, pilih poli tujuan, dokter, dan tanggal kunjungan yang tersedia.</p>
+        </div>
+        <div class="step">
+          <h3><span class="tag">4.</span> Simpan nomor antrean Anda</h3>
+          <p>Nomor antrean dan perkiraan jam layanan akan muncul di aplikasi. Datang ke rumah sakit mendekati jam tersebut — tidak perlu ambil nomor ulang di loket.</p>
+        </div>
+      </div>
+
+      <div class="note">
+        <strong>Catatan:</strong> untuk kunjungan pertama atau kondisi darurat, tetap datang langsung ke bagian pendaftaran atau IGD RSU Allam Medica.
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="unduh">
+    <div class="wrap">
+      <h2>Belum punya aplikasinya?</h2>
+      <p class="sub">Unduh Mobile JKN gratis di ponsel Anda.</p>
+
+      <div class="dl-grid">
+        <a class="dl-card" href="https://play.google.com/store/apps/details?id=app.bpjs.mobile" target="_blank" rel="noopener">
+          <div class="dl-left">
+            <svg class="dl-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 3.5L14.5 12L4 20.5V3.5Z" fill="#0E6E5D"/>
+              <path d="M14.5 12L18 9.8L6.5 3.3L14.5 12Z" fill="#4A9D8A"/>
+              <path d="M14.5 12L18 14.2L6.5 20.7L14.5 12Z" fill="#0A5347"/>
+              <path d="M18 9.8L21 11.5C21.6 11.8 21.6 12.2 21 12.5L18 14.2L14.5 12L18 9.8Z" fill="#C08A2E"/>
+            </svg>
+            <div>
+              <div class="dl-name">Google Play Store</div>
+              <div class="dl-sub">Untuk ponsel Android</div>
+            </div>
+          </div>
+          <span class="dl-arrow">Unduh</span>
+        </a>
+
+        <a class="dl-card" href="https://apps.apple.com/id/app/mobile-jkn/id1237601115" target="_blank" rel="noopener">
+          <div class="dl-left">
+            <svg class="dl-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M16.7 12.7c0-2.4 2-3.6 2.1-3.6-1.1-1.6-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.8-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2-.05 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.75 1.3-.02 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.03-.01-2.6-1-2.6-3.95z" fill="#0E6E5D"/>
+              <path d="M14.4 5.6c.7-.8 1.1-1.9 1-3-1 .04-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.9-1.4z" fill="#0E6E5D"/>
+            </svg>
+            <div>
+              <div class="dl-name">App Store</div>
+              <div class="dl-sub">Untuk iPhone</div>
+            </div>
+          </div>
+          <span class="dl-arrow">Unduh</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Butuh bantuan?</h2>
+      <p class="sub">Petugas kami siap membantu proses pendaftaran lewat Mobile JKN.</p>
+      <div class="help-card">
+        <p>Hubungi bagian pendaftaran RSU Allam Medica lewat WhatsApp jika mengalami kendala saat mendaftar.</p>
+        <a class="btn btn-primary" href="https://wa.me/62NOMOR_WA_RS" target="_blank" rel="noopener">Hubungi via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="hosp">RSU Allam Medica</div>
+  <div>Bumiayu, Kabupaten Brebes, Jawa Tengah</div>
+</footer>
+
+</body>
+</html>
